@@ -32,10 +32,10 @@ Check the [**HTML5 version**](https://insality.github.io/defold-audio/) of the e
 
 Open your `game.project` file and add the following line to the dependencies field under the project section:
 
-**[Defold Audio](https://github.com/Insality/defold-audio/archive/refs/tags/5.zip)**
+**[Defold Audio](https://github.com/Insality/defold-audio/archive/refs/tags/6.zip)**
 
 ```
-https://github.com/Insality/defold-audio/archive/refs/tags/5.zip
+https://github.com/Insality/defold-audio/archive/refs/tags/6.zip
 ```
 
 After that, select `Project ▸ Fetch Libraries` to update [library dependencies]((https://defold.com/manuals/libraries/#setting-up-library-dependencies)). This happens automatically whenever you open a project so you will only need to do this if the dependencies change without re-opening the project.
@@ -176,7 +176,7 @@ audio.set_state(new_state)
 audio.reset_state()
 
 -- Playback
-audio.play(id, [gain])
+audio.play(id, [gain], [start_time])
 audio.play_index(id, index, [gain])
 audio.play_delay(id, delay, [gain])
 audio.cancel_play_delay([handle])
@@ -255,6 +255,9 @@ For any issues, questions, or suggestions, please [create an issue](https://gith
 - The sound gain is restored after the fade out stop, so the next `audio.play` without the gain is not silent
 - The `audio.remove_sounds` stops the sounds in the fade out instantly
 - Fix the gain jump for one frame, when the sound was started in the middle of the fade
+
+### **V6**
+- Add the `start_time` param to `audio.play`. The sound starts from this offset in seconds, like the music from the different parts of the track
 
 </details>
 

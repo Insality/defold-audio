@@ -203,7 +203,7 @@ Reset the state to default and clear all runtime data. The registered sounds and
 
 ---
 ```lua
-audio.play(id, [gain])
+audio.play(id, [gain], [start_time])
 ```
 
  Playback
@@ -214,12 +214,14 @@ The sound is started in `audio.script`
 - **Parameters:**
 	- `id` *(string)*: The sound id from the sounds config
 	- `[gain]` *(number|nil)*: Gain in range [0 .. 1]. Default is the last used gain of this sound
+	- `[start_time]` *(number|nil)*: Playback offset in seconds. Default is 0, the sound starts from the beginning
 
 - **Example Usage:**
 
 ```lua
 audio.play("click")
 audio.play("coin", 0.5)
+audio.play("music", nil, 30)
 ```
 
 ### play_index

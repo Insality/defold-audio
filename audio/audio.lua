@@ -15,7 +15,8 @@ local DEFAULT_PLAY_COOLDOWN = 4 / 60
 ---@param gain number|nil
 ---@param fade_in number|nil Fade in time, used if the sound is not playing or is stopping now
 ---@param is_skip_cooldown boolean|nil
-local function play_sound(id, url, gain, fade_in, is_skip_cooldown)
+---@param start_time number|nil Playback offset in seconds
+local function play_sound(id, url, gain, fade_in, is_skip_cooldown, start_time)
 	local runtime = audio_internal.get_runtime()
 	if not audio_internal.has_host() then
 		logger:warn("Audio host is missing. Add audio.script to a persistent game object", id)
@@ -80,6 +81,7 @@ local function play_sound(id, url, gain, fade_in, is_skip_cooldown)
 		url = url,
 		gain = start_gain,
 		speed = speed,
+		start_time = start_time,
 		generation = play_generation,
 	})
 
@@ -213,16 +215,18 @@ end
 ---If the sound config has the `fade_in` and the sound is not playing, the sound is faded in from the zero gain
 ---		audio.play("click")
 ---		audio.play("coin", 0.5)
+---		audio.play("music", nil, 30)
 ---@param id string The sound id from the sounds config
 ---@param gain number|nil Gain in range [0 .. 1]. Default is the last used gain of this sound
-function M.play(id, gain)
+---@param start_time number|nil Playback offset in seconds. Default is 0, the sound starts from the beginning
+function M.play(id, gain, start_time)
 	local sound_config = audio_internal.get_sound_config(id)
 	if not sound_config then
 		logger:warn("Attempt to play an unregistered sound", id)
 		return
 	end
 
-	play_sound(id, audio_internal.choose_url(sound_config), gain, sound_config.fade_in)
+	play_sound(id, audio_internal.choose_url(sound_config), gain, sound_config.fade_in, false, start_time)
 end
 
 

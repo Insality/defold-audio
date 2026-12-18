@@ -33,7 +33,7 @@ return function()
 			engine_calls = {}
 			original_play = sound.play
 			sound.play = function(url, props, callback)
-				table.insert(play_calls, { url = url, speed = props.speed, callback = callback })
+				table.insert(play_calls, { url = url, speed = props.speed, start_time = props.start_time, callback = callback })
 				table.insert(engine_calls, { name = "play", url = url })
 			end
 
@@ -83,6 +83,15 @@ return function()
 			assert(engine_calls[2].name == "set_gain" and engine_calls[2].gain == 1)
 			assert(engine_calls[3].name == "play")
 			assert(engine_calls[4].name == "set_gain" and engine_calls[4].gain == 0.5)
+		end)
+
+		it("Should start the sound from the start time", function()
+			audio.play("click", nil, 30)
+			audio.play("click")
+
+			assert(#play_calls == 2)
+			assert(play_calls[1].start_time == 30)
+			assert(play_calls[2].start_time == nil)
 		end)
 
 		it("Should start several sounds on the host", function()

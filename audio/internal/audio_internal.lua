@@ -323,6 +323,7 @@ function M.handle_play(play)
 	end
 
 	runtime.props.speed = play.speed
+	runtime.props.start_time = play.start_time
 	local generation = play.generation
 	sound.play(play.url, runtime.props, function()
 		if (runtime.playing_generation[id] or 0) ~= generation then
